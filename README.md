@@ -9,3 +9,17 @@ Mod de superhéroes y mutantes (X-Men) para **Minecraft 1.21.1 (Fabric)** con po
 - **Mecánicas base y memes:** pestaña creativa **MC-HEROES**, materiales (`gen_x`, `adamantium_ingot`, `cuarzo_rubi`, `cristal_hielo`), `carta` / `carta_cinetica`, `baston_gambit`, `diez_anillos`, `cura_mutante`, sueros dirigidos (incluye `suero_mystique` y `suero_rogue`), **50 recetas**, **21 logros** (15 basados en memes y escenas épicas como *"Papi"* en Wolverine y *"Fíjate cómo me proyecto"* en Cíclope), y comandos `/mcheroes` (`lista`, `dar`, `quitar`).
 - **Código fuente del mod:** `alas_arcangel.zip` (se mantiene el nombre del ZIP y el ID interno `alasmod` para conservar compatibilidad con mundos guardados).
 - **Compilación automática:** `.github/workflows/build.yml` (Actions → `Compilar mod` → Artifact `mod-mc-heroes`).
+
+## Última actualización: 1.14.0 — Comics, Dependencias & Adamantium
+- **Dependencias Fabric 1.21.1:** Mod Menu `11.0.1`, Cloth Config `15.0.140+fabric`, Trinkets `3.10.0`, Cardinal Components API `6.1.1` y Pehkui `3.8.3` (`compileOnly` + `suggests`).
+- **Configuración opcional:** pantalla Cloth Config accesible desde Mod Menu (`showAbilityHud`, `showComicClawTint`, `compactHudLabels`).
+- **Bloque de Adamantium (`alasmod:adamantium_block`):** ultra-resistente, crafteo `9× adamantium_ingot ↔ 1× adamantium_block`, tags de pico y diamante.
+- **Garras de Adamantium (`alasmod:garras_adamantium`):** mejora permanente para Wolverine con garras 3D metálicas, +daño, +armadura, +dureza, chispas, cooldowns más rápidos y logro **Arma X**.
+- **Texturas cómics:** Cíclope (arnés diagonal amarillo + X roja), Wolverine (máscara y rayas clásicas + cinturón rojo X), Jean Grey (naranja-dorado y azul marino), Gambito (gabardina marrón + pecho magenta acanalado + pantalón negro + botas azul cobalto), Rogue (chaqueta verde oliva recortada, conservando la skin del jugador) y Bestia (pelaje azul cobalto esculpido).
+
+## Primera gran update: MC-SUPERS: MORE THAN HUMAN (`1.15.0-beta`)
+- **Garras de Wolverine rediseñadas:** ~45% más cortas y proporcionales al brazo, construidas en **4 segmentos curvos y afilados** hacia adelante, con apertura en abanico y **animación viva** (extensión suave al sacarlas, balanceo de respiración, inercia al correr y empuje al atacar).
+- **Nombre oficial de la primera gran update:** **MC-SUPERS: MORE THAN HUMAN** (etapa beta).
+- **Garras hacia adentro:** curvatura invertida hacia la palma (`POSITIVE_X`) para un agarre natural.
+- **Magneto (Erik Lehnsherr):** vuelo magnético, pulso electromagnético, tormenta de esquirlas, escudo EM con anillos magenta, **capa púrpura ondeante**, traje completo de 4 piezas (`magneto_casco/pechera/pantalon/botas`), `suero_magneto` y logro **«No soy un hombre, soy un mutante»**.
+- **Profesor X (Charles Xavier):** congelación mental en área, escaneo Cerebro, ráfaga psíquica, aura cyan Cerebro, traje completo de 4 piezas (`charles_cerebro/saco/pantalon/zapatos`), `suero_xavier` y logro **«A mí, mis X-Men»**.
