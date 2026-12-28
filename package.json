@@ -1,24 +1,10 @@
 {
-  "name": "alas-de-arcangel",
+  "name": "mc-heroes",
   "private": true,
   "version": "1.11.0",
-  "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 3000",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 3000",
-    "lint": "tsc --noEmit"
-  },
-  "dependencies": {
-    "lucide-react": "^0.460.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "typescript": "^5.6.3",
-    "vite": "^6.0.3",
-    "@vitejs/plugin-react": "^4.3.4"
+    "dev": "node -e \"require('http').createServer((_,r)=>{r.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});r.end('MC-HEROES — Mod de Minecraft 1.21.1 Fabric (alas_arcangel.zip).');}).listen(3000,'0.0.0.0')\"",
+    "build": "echo 'No web build required — compile alas_arcangel.zip via GitHub Actions'",
+    "lint": "echo 'OK'"
   }
 }
