@@ -6,6 +6,7 @@ import {
   type SlotKey,
 } from './data/modData';
 import { HeroesCatalog } from './components/HeroesCatalog';
+import { CyclopsSimulator } from './components/CyclopsSimulator';
 import { LoadoutSimulator } from './components/LoadoutSimulator';
 import { SkillTreeSection } from './components/SkillTreeSection';
 import { PreviewGallery } from './components/PreviewGallery';
@@ -57,6 +58,8 @@ function loadInitialState(): SavedState {
 
 export default function App() {
   const [state, setState] = useState<SavedState>(loadInitialState);
+  const [visorFilterActive, setVisorFilterActive] = useState(false);
+  const [cyclopsFiring, setCyclopsFiring] = useState(false);
 
   useEffect(() => {
     try {
@@ -132,6 +135,19 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0d111d] text-slate-100">
+      {/* Global ruby-quartz visor filter overlay (pointer-events-none) */}
+      {(visorFilterActive || cyclopsFiring) && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-30 pointer-events-none transition-opacity duration-150"
+          style={{
+            background: cyclopsFiring
+              ? 'radial-gradient(circle at center, rgba(220,38,38,0.10), rgba(153,27,27,0.34))'
+              : 'rgba(185,28,28,0.14)',
+          }}
+        />
+      )}
+
       {/* Top Bar — 3 zones */}
       <header className="sticky top-0 z-40 bg-[#0d111d]/95 backdrop-blur-sm border-b border-[#242c44]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
@@ -146,6 +162,9 @@ export default function App() {
             <a href="#poderes" className="hover:text-amber-300 transition-colors whitespace-nowrap shrink-0">
               Poderes
             </a>
+            <a href="#ciclope-visor" className="hover:text-red-300 transition-colors whitespace-nowrap shrink-0">
+              Cíclope
+            </a>
             <a href="#loadout" className="hover:text-amber-300 transition-colors whitespace-nowrap shrink-0">
               Loadout
             </a>
@@ -154,9 +173,6 @@ export default function App() {
             </a>
             <a href="#galeria" className="hover:text-amber-300 transition-colors whitespace-nowrap shrink-0">
               Galería
-            </a>
-            <a href="#comandos" className="hover:text-amber-300 transition-colors whitespace-nowrap shrink-0">
-              Comandos
             </a>
           </nav>
 
@@ -236,6 +252,15 @@ export default function App() {
         <HeroesCatalog
           onEquipAbility={(abilityId, slot) => handleChangeSlot(slot, abilityId)}
           nextFreeSlot={nextFreeSlot}
+        />
+
+        <CyclopsSimulator
+          damageRank={state.statRanks.dano ?? 0}
+          hasFocoRubi={state.unlockedNodes.includes('cic_1')}
+          hasPresionCinetica={state.unlockedNodes.includes('cic_2')}
+          visorFilterActive={visorFilterActive}
+          onVisorFilterChange={setVisorFilterActive}
+          onFiringChange={setCyclopsFiring}
         />
 
         <LoadoutSimulator

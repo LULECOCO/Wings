@@ -9,8 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o alas_arcangel.zip -d proyecto
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
