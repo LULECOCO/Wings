@@ -9,7 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o alas_arcangel.zip -d proyecto
+      - name: Descomprimir alas_arcangel.zip
+        run: |
+          rm -rf proyecto
+          mkdir -p proyecto
+          unzip -o alas_arcangel.zip -d proyecto
 
       - uses: actions/setup-java@v4
         with:
@@ -20,11 +24,17 @@ jobs:
         with:
           gradle-version: '9.8.0'
 
-      - run: gradle build
-        working-directory: proyecto
+      - name: Compilar con Gradle
+        run: |
+          PROJECT_DIR="$(dirname "$(find proyecto -maxdepth 3 \( -name 'build.gradle' -o -name 'build.gradle.kts' \) | head -n 1)")"
+          echo "Compilando en: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle build
+          mkdir -p "$GITHUB_WORKSPACE/out-jars"
+          cp build/libs/*.jar "$GITHUB_WORKSPACE/out-jars/"
 
       - uses: upload-artifact@v4
         with:
           name: mod-mc-heroes
-          path: proyecto/build/libs/*.jar
+          path: out-jars/*.jar
           if-no-files-found: error
